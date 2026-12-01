@@ -1,6 +1,7 @@
 const books = [
   { id: "fincher", title: "Дэвид Финчер", pages: 25 },
   { id: "strahi", title: "Чего боялось каждое десятилетие", pages: 27 },
+  { id: "lica", title: "Настоящие лица — Личность в кино", pages: 21 },
 ];
 
 const shelf = document.querySelector("#shelf");

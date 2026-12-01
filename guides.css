@@ -51,9 +51,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 .book-cover {
   display: grid;
   place-items: center;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 2991 / 4233;
   overflow: hidden;
-  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px var(--line);
   border-radius: 14px;
   background: var(--paper);
   transition: transform .24s ease, box-shadow .24s ease;
@@ -65,7 +65,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   .book:hover .book-cover { transform: translateY(-4px); box-shadow: 0 14px 28px -12px #a42424a6; }
 }
 @media (min-width: 640px) {
-  .shelf { grid-template-columns: repeat(2, minmax(0, 180px)); gap: 20px; }
+  .shelf { grid-template-columns: repeat(auto-fill, minmax(0, 180px)); gap: 20px; }
 }
 
 .reader {
