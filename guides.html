@@ -5,12 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <title>Киношные методички</title>
-  <link rel="stylesheet" href="guides.css?v=2">
-  <script src="guides.js?v=3" defer></script>
+  <link rel="stylesheet" href="guides.css?v=3">
+  <script src="guides.js?v=4" defer></script>
 </head>
 <body>
   <main class="shelf-view" id="shelf">
-    <img class="brand" src="logo.svg" alt="Twiglles Киношная">
+    <div class="shelf-bar">
+      <img class="brand" src="logo.svg" alt="Twiglles Киношная">
+      <a class="home" href="./" target="_top" aria-label="На главную" title="На главную">
+        <span class="home-icon" aria-hidden="true"><span></span></span>
+      </a>
+    </div>
     <header class="hero">
       <h1>Киношные<br>методички</h1>
       <p>Подборки и материалы к показам киноклуба.</p>
@@ -25,6 +30,9 @@
       <button class="zoom" id="zoom" type="button" aria-pressed="false" aria-label="Увеличить страницу">
         <span aria-hidden="true">＋</span>
       </button>
+      <a class="home" href="./" target="_top" aria-label="На главную" title="На главную">
+        <span class="home-icon" aria-hidden="true"><span></span></span>
+      </a>
     </header>
     <div class="viewport" id="viewport" aria-label="Область чтения">
       <div class="sheet" id="sheet">

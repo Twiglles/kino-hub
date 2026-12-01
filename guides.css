@@ -30,6 +30,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .shelf-view { max-width: 1040px; margin: auto; padding: 20px 16px 48px; }
+.shelf-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .brand { display: block; width: auto; height: 36px; }
 .hero { padding: 56px 0 34px; }
 .hero h1 {
@@ -104,7 +105,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 .zoomed .sheet { position: relative; top: auto; left: auto; transform: none; margin: 0 auto; touch-action: pan-x pan-y pinch-zoom; cursor: auto; }
 #load-status { position: absolute; inset: 0; margin: auto; width: max-content; max-width: 90%; height: max-content; padding: 10px 14px; border-radius: 8px; background: #171717; color: #fff; text-align: center; pointer-events: none; }
 .controls { justify-content: center; gap: 24px; border-top: 1px solid var(--line); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
-.controls button, .zoom {
+.controls button, .zoom, .home {
   border: 1px solid var(--line);
   border-radius: 9px;
   background: #191919;
@@ -114,6 +115,50 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   line-height: 1;
 }
 .zoom { font-size: 19px; }
+.home {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  background: #9b111e;
+  border-color: #b52c39;
+  color: #fff;
+}
+.home:active { background: #7d0e18; }
+@media (hover: hover) {
+  .home:hover { background: #ad1827; }
+}
+.home-icon { display: block; position: relative; width: 20px; height: 21px; }
+.home-icon::before, .home-icon::after, .home-icon > span {
+  content: "";
+  position: absolute;
+  border: 1.6px solid currentColor;
+}
+.home-icon::before {
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 2px;
+  transform: rotate(45deg);
+}
+.home-icon::after {
+  top: 9px;
+  left: 3px;
+  width: 14px;
+  height: 10px;
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+}
+.home-icon > span {
+  top: 12px;
+  left: 7px;
+  width: 6px;
+  height: 7px;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
 .controls button:active, .zoom[aria-pressed="true"] { background: var(--accent); }
 .controls button:disabled { opacity: .35; cursor: default; }
 .controls output { min-width: 82px; text-align: center; font-variant-numeric: tabular-nums; }

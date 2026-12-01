@@ -337,6 +337,22 @@ document.querySelector("#books").innerHTML = books.map((edition) => `
     <h2>${edition.title}</h2>
     <small>${edition.pages} ${pageLabels[pluralPageCount.select(edition.pages)]}</small>
   </a>`).join("");
+
+document.querySelectorAll(".home").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (window.parent === window || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    try {
+      const wrapper = window.parent.document.getElementById("vframe");
+      if (wrapper?.contentWindow !== window) return;
+      // Reopen the hub without dropping the Telegram launch fragment in its URL.
+      window.parent.location.reload();
+      event.preventDefault();
+    } catch {
+      // The link still works if another site embeds the reader.
+    }
+  });
+});
+
 new ResizeObserver(resize).observe(viewport);
 window.addEventListener("hashchange", route);
 route();
