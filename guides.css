@@ -124,6 +124,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   color: #fff;
 }
 .home:active { background: #7d0e18; }
+.hub-has-home .home { display: none; }
 @media (hover: hover) {
   .home:hover { background: #ad1827; }
 }
