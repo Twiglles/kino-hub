@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Киношные методички</title>
+  <link rel="stylesheet" href="guides.css">
+  <script src="guides.js" defer></script>
+</head>
+<body>
+  <main class="shelf-view" id="shelf">
+    <img class="brand" src="logo.svg" alt="Twiglles Киношная">
+    <header class="hero">
+      <h1>Киношные<br>методички</h1>
+      <p>Подборки и материалы к показам киноклуба.</p>
+    </header>
+    <p class="shelf-label">Полка</p>
+    <div class="shelf" id="books"></div>
+  </main>
+  <main class="reader" id="reader" hidden>
+    <header class="reader-bar">
+      <a class="back" href="#">← На полку</a>
+      <h1 id="book-title"></h1>
+      <button class="zoom" id="zoom" type="button" aria-pressed="false" aria-label="Увеличить страницу">
+        <span aria-hidden="true">＋</span>
+      </button>
+    </header>
+    <div class="viewport" id="viewport" aria-label="Область чтения">
+      <div class="sheet" id="sheet">
+        <img id="under" alt="" aria-hidden="true" draggable="false">
+        <img id="page" draggable="false">
+        <canvas id="fold" aria-hidden="true" hidden></canvas>
+      </div>
+      <p id="load-status" role="status" hidden></p>
+    </div>
+    <footer class="controls">
+      <button id="previous" type="button" aria-label="Предыдущая страница"><span aria-hidden="true">‹</span></button>
+      <output id="count" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Следующая страница"><span aria-hidden="true">›</span></button>
+    </footer>
+  </main>
+</body>
+</html>
