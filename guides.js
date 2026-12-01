@@ -1,7 +1,7 @@
 const books = [
   { id: "fincher", title: "Дэвид Финчер", pages: 25 },
   { id: "strahi", title: "Чего боялось каждое десятилетие", pages: 27 },
-  { id: "lica", title: "Настоящие лица — Личность в кино", pages: 21 },
+  { id: "lica", title: "Настоящие лица", pages: 21 },
 ];
 
 const shelf = document.querySelector("#shelf");
@@ -329,11 +329,13 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+const pluralPageCount = new Intl.PluralRules("ru");
+const pageLabels = { one: "страница", few: "страницы", many: "страниц", other: "страницы" };
 document.querySelector("#books").innerHTML = books.map((edition) => `
   <a class="book" href="#${edition.id}">
     <div class="book-cover"><img src="${pageUrl(edition, 1)}" alt=""></div>
     <h2>${edition.title}</h2>
-    <small>${edition.pages} страниц</small>
+    <small>${edition.pages} ${pageLabels[pluralPageCount.select(edition.pages)]}</small>
   </a>`).join("");
 new ResizeObserver(resize).observe(viewport);
 window.addEventListener("hashchange", route);
