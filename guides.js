@@ -2,6 +2,7 @@ const books = [
   { id: "fincher", title: "Дэвид Финчер", pages: 25 },
   { id: "strahi", title: "Чего боялось каждое десятилетие", pages: 27 },
   { id: "lica", title: "Настоящие лица", pages: 21 },
+  { id: "ng", title: "Что смотрит мир под Новый год", pages: 25 },
 ];
 
 const shelf = document.querySelector("#shelf");
