@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>Тема декабря — голосование</title>
+  <title>Тема января — сюрприз</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: "Benzin";
@@ -14,179 +17,270 @@
       font-display: swap;
     }
     :root {
-      --bg: #000; --text: #fff; --muted: rgba(255,255,255,.58);
+      --bg: #000; --text: #fff; --muted: rgba(255,255,255,.62);
       --line: rgba(255,255,255,.14); --surface: rgba(255,255,255,.05); --surface-2: rgba(255,255,255,.1);
       --accent: #890c0c;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: var(--bg); color: var(--text); color-scheme: dark; }
     body {
-      font: 15px/1.45 Montserrat, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font: 15px/1.5 Montserrat, Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
     }
-    main { max-width: 520px; margin: 0 auto; }
+    main {
+      width: 100%; max-width: 520px; margin: 0 auto;
+      flex: 1; display: flex; flex-direction: column; gap: 22px;
+    }
     .brand {
-      display: inline-block; padding: 7px 11px; border-radius: 6px; background: var(--accent);
+      display: inline-block; align-self: flex-start;
+      padding: 7px 11px; border-radius: 6px; background: var(--accent);
       font: 600 12px/1 Benzin, sans-serif; letter-spacing: .08em; text-transform: uppercase;
     }
-    h1 { margin: 18px 0 10px; font: 600 30px/1.1 Benzin, sans-serif; text-transform: uppercase; }
-    .lead { margin: 0 0 22px; color: var(--muted); }
+    .hero {
+      padding: 24px 20px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(137,12,12,.38) 0%, rgba(137,12,12,.14) 55%, rgba(255,255,255,.03) 100%);
+      border: 1px solid rgba(181,44,57,.45);
+    }
+    .kicker {
+      margin: 0 0 10px;
+      font: 600 12px/1.2 Benzin, sans-serif;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(255,255,255,.72);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font: 600 clamp(28px, 7.5vw, 38px)/1.08 Benzin, sans-serif;
+      text-transform: uppercase;
+    }
+    .lead { margin: 0; color: rgba(255,255,255,.82); font-size: 15px; }
 
-    .opts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-    .opt {
-      position: relative; overflow: hidden; width: 100%;
-      display: flex; align-items: center; gap: 14px; padding: 16px;
-      border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
-      color: inherit; font: inherit; text-align: left; cursor: pointer;
-      transition: background .15s, border-color .15s, transform .1s;
+    .ideas-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .ideas-wrap[hidden] { display: none; }
+    .ideas-title {
+      margin: 0;
+      font: 600 12px/1.2 Benzin, sans-serif;
+      letter-spacing: .06em; text-transform: uppercase;
+      color: var(--muted);
     }
-    .opt:active { transform: scale(.985); }
-    @media (hover: hover) { .opt:hover { background: var(--surface-2); } }
-    .opt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-    .bar {
-      position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(137,12,12,.35);
-      transition: width .4s ease; pointer-events: none;
+    .ideas {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin: 0; padding: 0; list-style: none;
     }
-    .opt.on { border-color: var(--accent); }
-    .check {
-      position: relative; flex: none; width: 26px; height: 26px; border-radius: 8px;
-      border: 2px solid var(--line); display: grid; place-items: center; font-size: 15px; line-height: 1;
-      transition: background .15s, border-color .15s;
+    .idea {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      font-size: 14px; line-height: 1.3;
     }
-    .opt.on .check { background: var(--accent); border-color: var(--accent); }
-    .opt.on .check::after { content: "✓"; color: #fff; font-weight: 700; }
-    .name { position: relative; flex: 1; font: 600 13px/1.3 Benzin, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
-    .count { position: relative; flex: none; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
-    .opt.lead-opt .count { color: var(--text); }
+    .idea.mine { border-color: rgba(181,44,57,.7); background: rgba(137,12,12,.22); }
+    .idea-del {
+      flex: none; width: 20px; height: 20px; padding: 0;
+      border: 0; border-radius: 50%;
+      background: rgba(255,255,255,.12); color: #fff;
+      font-size: 14px; line-height: 1; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .idea-del:hover { background: rgba(255,255,255,.24); }
 
-    .status { margin: 18px 0 0; min-height: 20px; color: var(--muted); font-size: 13px; text-align: center; }
+    .suggest-box {
+      margin-top: auto;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .suggest-label {
+      display: block; margin: 0 0 12px;
+      font: 600 13px/1.3 Benzin, sans-serif;
+      letter-spacing: .05em; text-transform: uppercase;
+    }
+    .suggest-form { display: flex; flex-direction: column; gap: 10px; }
+    .suggest-input {
+      width: 100%; padding: 14px 14px;
+      border: 1px solid var(--line); border-radius: 12px;
+      background: #0c0c0c; color: var(--text);
+      font: inherit; font-size: 16px; outline: none;
+      transition: border-color .15s;
+    }
+    .suggest-input:focus { border-color: #fff; }
+    .suggest-input::placeholder { color: rgba(255,255,255,.4); }
+    .suggest-btn {
+      width: 100%; padding: 14px 16px;
+      border: 0; border-radius: 12px;
+      background: var(--accent); color: #fff;
+      font: 600 13px/1.2 Benzin, sans-serif;
+      letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; transition: background .15s, transform .1s, opacity .15s;
+    }
+    .suggest-btn:active { transform: scale(.985); background: #6f0a0a; }
+    @media (hover: hover) { .suggest-btn:hover { background: #9c0f0f; } }
+    .suggest-btn:disabled { opacity: .5; cursor: default; }
+
+    .status {
+      margin: 12px 0 0; min-height: 18px;
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+    .status.ok { color: #b7f0c4; }
     .status.err { color: #ff8a8a; }
-    .status button {
-      margin-left: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px;
-      background: var(--surface); color: inherit; font: inherit; cursor: pointer;
-    }
   </style>
 </head>
 <body>
   <main>
     <span class="brand">Twiglles Киношная</span>
-    <h1>Тема декабря</h1>
-    <p class="lead">Выберите все темы, которые хотите смотреть: можно несколько. Нажмите ещё раз, чтобы снять голос.</p>
-    <ul class="opts" id="opts"></ul>
-    <p class="status" id="status" role="status" aria-live="polite">Загружаем…</p>
+
+    <section class="hero">
+      <p class="kicker">Тема января</p>
+      <h1>Сюрприз</h1>
+      <p class="lead">В январе оставляем интригу — тему месяца и фильмы раскроем совсем скоро.</p>
+    </section>
+
+    <section class="ideas-wrap" id="ideas-wrap" hidden>
+      <h2 class="ideas-title">Предложенные темы на февраль</h2>
+      <ul class="ideas" id="ideas"></ul>
+    </section>
+
+    <section class="suggest-box" aria-label="Предложить тему февраля">
+      <label class="suggest-label" for="theme-input">Напишите тему февраля</label>
+      <form class="suggest-form" id="suggest-form" autocomplete="off">
+        <input
+          class="suggest-input"
+          id="theme-input"
+          type="text"
+          maxlength="120"
+          placeholder="Напишите тему февраля"
+          required
+        >
+        <button class="suggest-btn" id="send-btn" type="submit">Отправить</button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
   </main>
 
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
     (function () {
       var DB = "https://twiglles-kinoshnaya-default-rtdb.europe-west1.firebasedatabase.app";
-      var POLL = "theme-2026-12"; // чтобы начать новое голосование, поменяйте название
-      var OPTIONS = [
-        { id: "silent", title: "Немое кино" },
-        { id: "asian", title: "Азиатское кино" },
-        { id: "ny-pop", title: "Новогоднее популярное кино" },
-        { id: "ny-niche", title: "Новогоднее нишевое кино" },
-        { id: "space", title: "Космос" },
-        { id: "no-happy-end", title: "Фильмы без хэппи-энда" }
-      ];
+      var POLL = "theme-2027-02";
 
       function store(k, v) {
         try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
       }
-      // Тот же анонимный номер, что и на сайте голосования: один браузер = один участник
       var voter = store("kino.voter");
       if (!voter) {
         voter = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/-/g, "");
         store("kino.voter", voter);
       }
 
-      var votes = {};      // id -> { voterId: true }
-      var loaded = false;
-      var pending = {};    // id -> true пока идёт запись
-      var listEl = document.getElementById("opts");
+      var tgUser = "";
+      try {
+        var u = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+        if (u) tgUser = u.username ? "@" + u.username : (u.first_name || "");
+      } catch (e) {}
+
+      var form = document.getElementById("suggest-form");
+      var input = document.getElementById("theme-input");
+      var btn = document.getElementById("send-btn");
       var statusEl = document.getElementById("status");
+      var ideasWrap = document.getElementById("ideas-wrap");
+      var ideasEl = document.getElementById("ideas");
+      var items = {};
+      var sending = false;
 
-      function url(path) { return DB + "/polls/" + POLL + "/votes" + path + ".json"; }
-      function setStatus(text, err, retry) {
-        statusEl.className = "status" + (err ? " err" : "");
-        statusEl.textContent = text;
-        if (retry) {
-          var b = document.createElement("button");
-          b.type = "button"; b.textContent = "Повторить";
-          b.onclick = function () { setStatus("Загружаем…"); load(); };
-          statusEl.appendChild(b);
-        }
-      }
+      function url(path) { return DB + "/polls/" + POLL + "/films" + path + ".json"; }
 
-      function counts() {
-        var c = {}, voters = {};
-        OPTIONS.forEach(function (o) {
-          var m = votes[o.id] || {};
-          c[o.id] = Object.keys(m).length;
-          Object.keys(m).forEach(function (v) { voters[v] = 1; });
-        });
-        return { c: c, people: Object.keys(voters).length };
+      function setStatus(text, cls) {
+        statusEl.className = "status" + (cls ? " " + cls : "");
+        statusEl.textContent = text || "";
       }
 
       function render() {
-        var s = counts();
-        var max = Math.max.apply(null, OPTIONS.map(function (o) { return s.c[o.id]; }));
-        listEl.innerHTML = "";
-        OPTIONS.forEach(function (o) {
-          var on = !!(votes[o.id] && votes[o.id][voter]);
-          var n = s.c[o.id];
+        var entries = Object.keys(items || {}).map(function (id) {
+          var v = items[id] || {};
+          return { id: id, title: String(v.title || "").trim(), by: v.by || "", at: Number(v.at) || 0 };
+        }).filter(function (x) { return x.title; });
+        entries.sort(function (a, b) { return b.at - a.at; });
+
+        ideasWrap.hidden = entries.length === 0;
+        ideasEl.innerHTML = "";
+        entries.forEach(function (entry) {
           var li = document.createElement("li");
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "opt" + (on ? " on" : "") + (max > 0 && n === max ? " lead-opt" : "");
-          b.setAttribute("role", "checkbox");
-          b.setAttribute("aria-checked", on ? "true" : "false");
-          b.innerHTML = '<span class="bar"></span><span class="check"></span><span class="name"></span><span class="count"></span>';
-          b.querySelector(".name").textContent = o.title;
-          b.querySelector(".count").textContent = loaded ? n : "";
-          b.querySelector(".bar").style.width = (s.people ? Math.round(n / s.people * 100) : 0) + "%";
-          b.onclick = function () { toggle(o.id); };
-          li.appendChild(b);
-          listEl.appendChild(li);
+          var mine = entry.by === voter;
+          li.className = "idea" + (mine ? " mine" : "");
+          var span = document.createElement("span");
+          span.textContent = entry.title;
+          li.appendChild(span);
+          if (mine) {
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "idea-del";
+            del.setAttribute("aria-label", "Удалить тему");
+            del.textContent = "×";
+            del.onclick = function () { removeIdea(entry.id); };
+            li.appendChild(del);
+          }
+          ideasEl.appendChild(li);
         });
-        if (loaded) {
-          var w = s.people % 10 === 1 && s.people % 100 !== 11 ? "человек" : (s.people % 10 >= 2 && s.people % 10 <= 4 && (s.people % 100 < 12 || s.people % 100 > 14) ? "человека" : "человек");
-          setStatus(s.people ? "Проголосовали: " + s.people + " " + w : "Пока никто не проголосовал. Будьте первым!");
-        }
       }
 
       function load() {
         return fetch(url(""), { cache: "no-store" })
           .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-          .then(function (d) {
-            var next = d || {};
-            // свои несохранённые правки не затираем
-            Object.keys(pending).forEach(function (id) { next[id] = votes[id]; });
-            votes = next; loaded = true; render();
-          })
+          .then(function (d) { items = d || {}; render(); })
+          .catch(function () {});
+      }
+
+      function removeIdea(id) {
+        var prev = items[id];
+        delete items[id];
+        render();
+        fetch(url("/" + id), { method: "DELETE" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); setStatus("Удалили предложение.", ""); })
           .catch(function () {
-            if (!loaded) { render(); setStatus("Не получилось загрузить голоса. Проверьте интернет.", true, true); }
+            if (prev) items[id] = prev;
+            render();
+            setStatus("Не получилось удалить. Попробуйте еще раз.", "err");
           });
       }
 
-      function toggle(id) {
-        if (!loaded || pending[id]) return;
-        var had = !!(votes[id] && votes[id][voter]);
-        votes[id] = votes[id] || {};
-        if (had) delete votes[id][voter]; else votes[id][voter] = true;
-        pending[id] = true;
-        render();
-        fetch(url("/" + id + "/" + voter), { method: had ? "DELETE" : "PUT", body: had ? null : "true" })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); })
-          .catch(function () {
-            // не получилось сохранить — возвращаем как было и честно говорим
-            if (had) votes[id][voter] = true; else delete votes[id][voter];
-            setStatus("Голос не сохранился. Попробуйте ещё раз.", true);
-          })
-          .then(function () { delete pending[id]; render(); });
-      }
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (sending) return;
+        var text = input.value.trim().slice(0, 120);
+        if (!text) return;
+        sending = true;
+        btn.disabled = true;
+        setStatus("Отправляем…", "");
 
-      render();
+        var id = "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        var payload = { title: text, by: voter, at: Date.now() };
+        if (tgUser) payload.author = tgUser.slice(0, 60);
+
+        fetch(url("/" + id), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function () {
+            items[id] = payload;
+            input.value = "";
+            render();
+            setStatus("Спасибо, записали вашу тему!", "ok");
+          })
+          .catch(function () {
+            setStatus("Не получилось сохранить. Проверьте интернет и попробуйте еще раз.", "err");
+          })
+          .then(function () {
+            sending = false;
+            btn.disabled = false;
+          });
+      });
+
       load();
       setInterval(function () { if (!document.hidden) load(); }, 5000);
     })();

@@ -89,6 +89,13 @@
     .item.accent .arrow { color: rgba(255, 255, 255, .85); }
     .item.accent:active { background: #6f0a0a; }
     @media (hover: hover) { .item.accent:hover { background: #9c0f0f; } }
+    .item.disabled {
+      opacity: .48;
+      cursor: default;
+      pointer-events: none;
+    }
+    .item.disabled .ico { background: rgba(255, 255, 255, .14); }
+    .item.disabled .hint { color: rgba(255, 255, 255, .72); }
 
     footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 12px; }
 
@@ -147,27 +154,26 @@
 
     <ul class="menu">
       <li>
-        <a class="item accent" href="vote.html">
-          <span class="ico" aria-hidden="true">🎯</span>
+        <a class="item accent" href="vote.html?v=2">
+          <span class="ico" aria-hidden="true">🎁</span>
           <span class="txt">
-            <span class="name">Голосуем за тему декабря</span>
-            <span class="hint">Можно выбрать несколько вариантов</span>
+            <span class="name">Тема января — сюрприз</span>
+            <span class="hint">Предложите тему февраля</span>
           </span>
           <span class="arrow" aria-hidden="true">›</span>
         </a>
       </li>
       <li>
-        <a class="item" href="https://twiglles.github.io/kinoshnaya/">
+        <div class="item disabled" aria-disabled="true">
           <span class="ico" aria-hidden="true">🗳️</span>
           <span class="txt">
             <span class="name">Голосование за фильмы</span>
-            <span class="hint">Что смотрим в этом месяце</span>
+            <span class="hint">Скоро будет</span>
           </span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
+        </div>
       </li>
       <li>
-        <a class="item" href="https://twiglles.github.io/kinoshnaya/#when">
+        <a class="item" href="https://twiglles.github.io/kinoshnaya/?v=2#when">
           <span class="ico" aria-hidden="true">📅</span>
           <span class="txt">
             <span class="name">Календарь клуба</span>
@@ -177,14 +183,13 @@
         </a>
       </li>
       <li>
-        <a class="item" href="https://twiglles.github.io/kino-together/">
+        <div class="item disabled" aria-disabled="true">
           <span class="ico" aria-hidden="true">🍿</span>
           <span class="txt">
             <span class="name">Совместные просмотры</span>
-            <span class="hint">Отметьтесь под фильмом, который хотите смотреть вместе</span>
+            <span class="hint">На доработке</span>
           </span>
-          <span class="arrow" aria-hidden="true">›</span>
-        </a>
+        </div>
       </li>
       <li>
         <a class="item" href="https://twiglles.github.io/kino-lectures/?v=6">
