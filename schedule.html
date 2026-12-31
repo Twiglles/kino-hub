@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>Расписание месяца — Twiglles Киношная</title>
+  <title>Расписание месяца · Twiglles Киношная</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -19,10 +19,9 @@
     :root {
       --bg: #000;
       --text: #fff;
-      --muted: rgba(255, 255, 255, .56);
-      --faint: rgba(255, 255, 255, .36);
-      --line: rgba(255, 255, 255, .14);
-      --surface: rgba(255, 255, 255, .05);
+      --muted: rgba(255, 255, 255, .74);
+      --line: rgba(255, 255, 255, .16);
+      --surface: rgba(255, 255, 255, .06);
       --accent: #890c0c;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -85,12 +84,13 @@
     }
     .badge {
       flex: none;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
+      border: 1px solid rgba(181, 44, 57, .55);
+      background: rgba(137, 12, 12, .28);
+      color: rgba(255, 255, 255, .92);
       font-size: 11px;
+      font-weight: 600;
       white-space: nowrap;
     }
 
@@ -99,7 +99,7 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-rows: repeat(var(--count, 5), minmax(78px, 1fr));
+      grid-template-rows: repeat(var(--count, 4), minmax(104px, 1fr));
       gap: 10px;
       margin: 0;
       padding: 0;
@@ -112,11 +112,30 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      padding: 13px 16px;
+      padding: 13px 16px 14px;
       border-radius: 16px;
       border: 1px solid var(--line);
-      background: var(--surface);
+      background: #111;
       overflow: hidden;
+      isolation: isolate;
+    }
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transform: scale(1.01);
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .42) 0%, rgba(0, 0, 0, .28) 38%, rgba(0, 0, 0, .82) 100%),
+        linear-gradient(90deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .18) 65%, rgba(0, 0, 0, .34) 100%);
     }
     .card::before {
       content: "";
@@ -127,21 +146,14 @@
       width: 3px;
       border-radius: 0 3px 3px 0;
       background: var(--accent);
-    }
-    .card.soon {
-      border-style: dashed;
-      border-color: rgba(255, 255, 255, .16);
-      background: rgba(255, 255, 255, .03);
-    }
-    .card.soon::before {
-      background: rgba(137, 12, 12, .55);
+      z-index: 1;
     }
 
     .card-top {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      min-width: 0;
     }
     .num {
       flex: none;
@@ -149,69 +161,59 @@
       height: 22px;
       padding: 0 6px;
       border-radius: 6px;
-      background: rgba(137, 12, 12, .28);
-      border: 1px solid rgba(181, 44, 57, .45);
-      color: rgba(255, 255, 255, .86);
+      background: rgba(0, 0, 0, .55);
+      border: 1px solid rgba(255, 255, 255, .22);
+      color: rgba(255, 255, 255, .92);
       font: 600 10px/1 Benzin, sans-serif;
       letter-spacing: .04em;
       display: grid;
       place-items: center;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
     }
-    .card.soon .num {
-      background: rgba(255, 255, 255, .06);
-      border-color: rgba(255, 255, 255, .12);
-      color: var(--muted);
+    .date-pill {
+      flex: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .62);
+      border: 1px solid rgba(255, 255, 255, .22);
+      color: #fff;
+      font: 600 13px/1 Benzin, sans-serif;
+      letter-spacing: .04em;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .format {
+      margin: 0;
+      font: italic 500 12.5px/1.25 Montserrat, Inter, system-ui, sans-serif;
+      color: rgba(255, 255, 255, .86);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .75);
     }
     .title {
       margin: 0;
-      min-width: 0;
-      font: 600 clamp(13px, 3.6vw, 15px)/1.25 Benzin, sans-serif;
-      letter-spacing: .04em;
+      font: 600 clamp(14px, 4.1vw, 18px)/1.18 Benzin, sans-serif;
+      letter-spacing: .03em;
       text-transform: uppercase;
-      color: var(--text);
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .75);
     }
-    .card.soon .title {
-      color: rgba(255, 255, 255, .62);
+    .place {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, .74);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .75);
     }
+    .place:empty { display: none; }
 
-    .meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, .08);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .card.soon .meta {
-      color: var(--faint);
-    }
-    .meta-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .meta-item span {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .meta-item svg {
-      flex: none;
-      width: 14px;
-      height: 14px;
-      opacity: .75;
-    }
-    .meta-date { flex: 0 1 auto; }
-    .meta-place { flex: 0 1 auto; text-align: right; }
-
-    @media (max-height: 460px) {
+    @media (max-height: 520px) {
       html, body { height: auto; }
     }
   </style>
@@ -223,7 +225,7 @@
         <span class="brand">Киношная</span>
         <h1 id="month-label">Январь</h1>
       </div>
-      <span class="badge" id="status-badge">Скоро будет</span>
+      <span class="badge" id="status-badge">Премьеры</span>
     </header>
 
     <ul class="cards" id="cards" aria-label="Расписание месяца"></ul>
@@ -231,29 +233,49 @@
 
   <script>
     (function () {
-      // Настройки расписания (до 5 событий на одном экране).
-      // Когда расписание готово — замените title, date, place и поставьте soon: false.
       var MONTH_LABEL = "Январь";
+      var THEME_BADGE = "Премьеры";
       var EVENTS = [
-        { title: "Скоро будет", date: "Дата скоро", place: "Место скоро", soon: true },
-        { title: "Скоро будет", date: "Дата скоро", place: "Место скоро", soon: true },
-        { title: "Скоро будет", date: "Дата скоро", place: "Место скоро", soon: true },
-        { title: "Скоро будет", date: "Дата скоро", place: "Место скоро", soon: true },
-        { title: "Скоро будет", date: "Дата скоро", place: "Место скоро", soon: true }
+        {
+          title: "Дюна: Часть третья",
+          date: "14.01",
+          format: "Кинопросмотр + лекция",
+          place: "",
+          image: "sched-dune.webp",
+          pos: "50% 50%"
+        },
+        {
+          title: "Мстители: Доктор Дум",
+          date: "15.01",
+          format: "Кинопросмотр + обсуждение",
+          place: "",
+          image: "sched-doom.webp",
+          pos: "50% 34%"
+        },
+        {
+          title: "Искусственный интеллект",
+          date: "21.01",
+          format: "Кинопросмотр + лекция",
+          place: "",
+          image: "sched-ai.webp",
+          pos: "50% 36%"
+        },
+        {
+          title: "Секретный фильм",
+          date: "28.01",
+          format: "Премьера формата",
+          place: "",
+          image: "sched-secret.webp",
+          pos: "50% 52%"
+        }
       ];
 
       var visible = EVENTS.slice(0, 5);
-      var allSoon = visible.every(function (e) { return e.soon; });
-
       document.getElementById("month-label").textContent = MONTH_LABEL;
-      var badge = document.getElementById("status-badge");
-      badge.textContent = allSoon ? "Скоро будет" : visible.length + " встреч";
+      document.getElementById("status-badge").textContent = THEME_BADGE;
 
       var list = document.getElementById("cards");
-      list.style.setProperty("--count", visible.length || 5);
-
-      var calSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
-      var pinSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>';
+      list.style.setProperty("--count", visible.length || 4);
 
       function esc(s) {
         return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -263,14 +285,19 @@
 
       list.innerHTML = visible.map(function (ev, idx) {
         var num = String(idx + 1).padStart(2, "0");
-        return '<li class="card' + (ev.soon ? ' soon' : '') + '">' +
+        var bg = ev.image
+          ? '<img class="card-bg" src="' + esc(ev.image) + '" alt="" style="object-position:' + esc(ev.pos || "50% 50%") + '">'
+          : '';
+        return '<li class="card">' +
+          bg +
           '<div class="card-top">' +
             '<span class="num">' + num + '</span>' +
-            '<h2 class="title">' + esc(ev.title) + '</h2>' +
+            '<span class="date-pill">' + esc(ev.date) + '</span>' +
           '</div>' +
-          '<div class="meta">' +
-            '<span class="meta-item meta-date">' + calSvg + '<span>' + esc(ev.date) + '</span></span>' +
-            '<span class="meta-item meta-place">' + pinSvg + '<span>' + esc(ev.place) + '</span></span>' +
+          '<div class="card-body">' +
+            (ev.format ? '<p class="format">' + esc(ev.format) + '</p>' : '') +
+            '<h2 class="title">' + esc(ev.title) + '</h2>' +
+            (ev.place ? '<p class="place">' + esc(ev.place) + '</p>' : '') +
           '</div>' +
         '</li>';
       }).join("");
